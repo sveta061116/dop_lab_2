@@ -180,7 +180,7 @@ int main() {
 
             string test = text.substr(start, end - start + 1);
 
-            // Поиск amount
+            
             int p = (int)test.find("amount");
             if (p == -1) { position = end + 1; continue; }
             p = (int)test.find(':', p);
@@ -195,7 +195,7 @@ int main() {
 
             int amount = stoi(test.substr(num_start, numEnd - num_start));
 
-            // Поиск strategy
+            
             p = (int)test.find("strategy");
             if (p == -1) { position = end + 1; continue; }
             p = (int)test.find(':', p);
@@ -208,7 +208,6 @@ int main() {
 
             string strategy = test.substr(q1 + 1, q2 - q1 - 1);
 
-            // Поиск wallet
             p = (int)test.find("wallet");
             if (p == -1) { position = end + 1; continue; }
 
@@ -219,7 +218,7 @@ int main() {
 
             string walletStr = test.substr(brStart, brEnd - brStart + 1);
 
-            // ИСПРАВЛЕНО: вызов функции Wallet (с большой буквы)
+          
             vector<Money> wallet = Wallet(walletStr);
             vector<Money> result;
 
